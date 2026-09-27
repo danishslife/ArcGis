@@ -22,8 +22,6 @@ type AuthContextType = {
     lastName: string,
   ) => Promise<void>;
   logout: () => void;
-  // The dialog lives in the app bar but anything can ask for it, so a guest
-  // clicking "save" on a university can be prompted to sign in.
   isAuthDialogOpen: boolean;
   openAuthDialog: () => void;
   closeAuthDialog: () => void;
@@ -33,9 +31,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
-  // Only a stored token needs verifying, and while it is being checked guarded
-  // routes must wait instead of bouncing a signed-in user out. With no token
-  // there is nothing to load, so this starts false and avoids an extra render.
   const [isLoading, setIsLoading] = useState(() => Boolean(getToken()));
   const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
 
@@ -51,7 +46,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!cancelled) setUser(loadedUser);
       })
       .catch(() => {
-        // parseResponse already cleared the dead token.
         if (!cancelled) setUser(null);
       })
       .finally(() => {

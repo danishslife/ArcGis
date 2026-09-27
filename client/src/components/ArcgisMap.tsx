@@ -12,7 +12,7 @@ import MapSketchTool from "./MapSketchTool";
 
 export default function ArcgisMap() {
   const [view, setView] = useState<MapView | null>(null);
-  const { collegesLayerRef, reapplyLayerFilters } = useCollegesUniversities();
+  const { collegesLayerRef, markLayerReady } = useCollegesUniversities();
 
   usePopupSaveAction(view);
 
@@ -23,7 +23,7 @@ export default function ArcgisMap() {
     const collegesLayer = createCollegesLayer();
     collegesLayerRef.current = collegesLayer;
     target.map?.add(collegesLayer);
-    reapplyLayerFilters();
+    markLayerReady();
 
     setView(target.view);
   };

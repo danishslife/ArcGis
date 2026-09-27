@@ -27,9 +27,9 @@ export default function HandleControlSearch() {
         onChange={applySearchFilter}
         sx={{ mt: 1, width: '100%'}}
       >
-        <ToggleButton value="1">Public</ToggleButton>
-        <ToggleButton value="2">Private, non-profit</ToggleButton>
-        <ToggleButton value="3">Private, for-profit</ToggleButton>
+        <ToggleButton value={1}>Public</ToggleButton>
+        <ToggleButton value={2}>Private, non-profit</ToggleButton>
+        <ToggleButton value={3}>Private, for-profit</ToggleButton>
       </ToggleButtonGroup>
     </Box>
   );

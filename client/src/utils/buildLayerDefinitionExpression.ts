@@ -96,8 +96,8 @@ function buildStateClause(
     return null;
   }
 
-  const stateCode: string[] | null | undefined = values.map((state) =>
-    `'${abbr(state).replace(/'/g, "''")}'`,
+  const stateCode: string[] | null | undefined = values.map(
+    (state) => `'${abbr(state).replace(/'/g, "''")}'`,
   );
 
   if (!stateCode || stateCode.length === 0) {

@@ -19,14 +19,10 @@ type SavedUniversitiesContextType = {
   error: string | null;
   isSaved: (uniId: number) => boolean;
   isPending: (uniId: number) => boolean;
-  // Saves when signed in, otherwise opens the auth dialog and finishes the
-  // save once the user is in.
   toggleSave: (institution: AreaInstitution) => void;
   unsave: (uniId: number) => void;
 };
 
-// The list is tagged with the user it belongs to, so signing out (or switching
-// accounts) shows nothing until that user's own list has loaded.
 type SavedState = {
   userId: string | null;
   list: SavedUniversity[];
@@ -51,7 +47,6 @@ export function SavedUniversitiesProvider({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingIds, setPendingIds] = useState<number[]>([]);
-  // What a guest clicked before signing in, saved automatically afterwards.
   const pendingSaveRef = useRef<AreaInstitution | null>(null);
 
   const saved =
@@ -111,7 +106,6 @@ export function SavedUniversitiesProvider({
     [markPending],
   );
 
-  // Load this user's list when they sign in.
   useEffect(() => {
     if (!user) {
       return;
@@ -124,8 +118,7 @@ export function SavedUniversitiesProvider({
       .then((list) => {
         if (cancelled) return;
         setSavedState({ userId: user._id, list });
-
-        // Finish what the guest clicked before signing in.
+        
         const pendingSave = pendingSaveRef.current;
         pendingSaveRef.current = null;
         if (pendingSave && !list.some((i) => i.uniId === pendingSave.uniId)) {
